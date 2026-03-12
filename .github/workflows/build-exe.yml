@@ -1,0 +1,42 @@
+name: Build Windows Executable
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .venv\Scripts\activate
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          .venv\Scripts\activate
+          set PYTHONPATH=src ; pytest
+
+      - name: Build executable with PyInstaller
+        run: |
+          .venv\Scripts\activate
+          pip install pyinstaller
+          pyinstaller --onefile src/cli.py --name netfix-cli
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: netfix-cli-exe
+          path: dist/netfix-cli.exe

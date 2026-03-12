@@ -1,4 +1,6 @@
-# Diagnóstico e Otimização de Rede Local - CLI Python
+# Local Network Diagnostics & Optimization - Python CLI
+
+> [Click here for documentation in Portuguese (pt-br)](README_pt-br.md)
 
 ## Objetivo
 Ferramenta CLI modular para análise e recomendação de configurações de rede local, segmentando relatórios em três contextos:
@@ -6,14 +8,54 @@ Ferramenta CLI modular para análise e recomendação de configurações de rede
 - Wi-Fi (canais, largura de banda, segurança, posicionamento, firmware de APs)
 - Demais configurações (roteadores, segmentação, VLAN, atualização de firmware, monitoramento)
 
-## Instalação
-Clone o repositório e instale as dependências:
+## Environment & Execution
+Developed on Windows, using Python (recommended 3.10+) and `.venv` virtual environment.
+
+### How to Run (Development)
+1. Clone the repository:
+   ```bash
+   git clone <repo-url>
+   cd netfix
+   ```
+2. Create and activate the virtual environment:
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Run automated tests:
+   ```bash
+   pytest
+   ```
+   If you encounter import errors, run:
+   ```bash
+   set PYTHONPATH=src ; pytest
+   ```
+5. Run modules manually:
+   ```bash
+   python src/geral.py
+   python src/wifi.py
+   ```
+
+### How to Run (Release)
+When available, download the latest `.exe` release from the [Releases page](https://github.com/<repo>/releases).
+Just double-click or run in terminal:
 ```bash
-pip install -r requirements.txt
+netfix-cli.exe geral
+netfix-cli.exe wifi
+netfix-cli.exe demais
+netfix-cli.exe relatorio
 ```
-- `src/` - Código principal
-- `tests/` - Testes automatizados
-GPL v2. Veja o arquivo LICENSE.
+
+## Update Instructions
+To update the project, repeat the dependency installation steps and run tests.
+
+- `src/` - Main code
+- `tests/` - Automated tests
+GPL v2. See LICENSE file.
 
 
 ## Formatação de Código

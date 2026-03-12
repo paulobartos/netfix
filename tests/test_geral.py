@@ -5,5 +5,6 @@ def test_analisar_geral():
         >>> test_analisar_geral()
     """
     from src import geral
+
     geral.analisar_geral()
     assert True
