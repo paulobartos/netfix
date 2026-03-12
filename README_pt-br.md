@@ -34,11 +34,36 @@ Desenvolvido em máquina Windows, com Python (recomendado 3.10+) e ambiente virt
    ```bash
    set PYTHONPATH=src ; pytest
    ```
-5. Execute os módulos manualmente:
-   ```bash
-   python src/geral.py
-   python src/wifi.py
-   ```
+5. Execução simplificada:
+   - Para rodar o diagnóstico completo (mapeamento, geral, wifi, demais, relatório):
+     ```bash
+     python src/cli.py
+     ```
+     Isso gera automaticamente `relatorio.txt` e `relatorio.html`.
+   - Para abrir o relatório web após a execução:
+     ```bash
+     python src/cli.py --web
+     ```
+   - Para rodar módulos específicos:
+     ```bash
+     python src/cli.py geral
+     python src/cli.py wifi
+     python src/cli.py demais
+     python src/cli.py relatorio
+     ```
+
+### Execução via release (.exe)
+Quando disponível, baixe o arquivo netfix.exe na página de Releases do GitHub.
+Execute no terminal ou clique duas vezes:
+```bash
+netfix.exe
+netfix.exe --web
+netfix.exe geral
+netfix.exe wifi
+netfix.exe demais
+netfix.exe relatorio
+```
+A execução padrão (`netfix.exe`) realiza o diagnóstico completo e gera os relatórios local e web.
 
 - `src/` - Código principal
 - `tests/` - Testes automatizados

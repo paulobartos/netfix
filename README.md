@@ -34,21 +34,36 @@ Developed on Windows, using Python (recommended 3.10+) and `.venv` virtual envir
    ```bash
    set PYTHONPATH=src ; pytest
    ```
-5. Run modules manually:
-   ```bash
-   python src/geral.py
-   python src/wifi.py
-   ```
+5. Run the CLI:
+   - To run the full diagnostic flow (mapping, general, wifi, others, report):
+     ```bash
+     python src/cli.py
+     ```
+     This will generate `relatorio.txt` and `relatorio.html` automatically.
+   - To open the web report after execution:
+     ```bash
+     python src/cli.py --web
+     ```
+   - To run specific modules:
+     ```bash
+     python src/cli.py geral
+     python src/cli.py wifi
+     python src/cli.py demais
+     python src/cli.py relatorio
+     ```
 
 ### How to Run (Release)
 When available, download the latest `.exe` release from the [Releases page](https://github.com/<repo>/releases).
 Just double-click or run in terminal:
 ```bash
-netfix-cli.exe geral
-netfix-cli.exe wifi
-netfix-cli.exe demais
-netfix-cli.exe relatorio
+netfix.exe
+netfix.exe --web
+netfix.exe geral
+netfix.exe wifi
+netfix.exe demais
+netfix.exe relatorio
 ```
+The default execution (`netfix.exe`) runs the full diagnostic and generates both local and web reports.
 
 ## Update Instructions
 To update the project, repeat the dependency installation steps and run tests.
