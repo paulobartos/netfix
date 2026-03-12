@@ -14,3 +14,12 @@ pip install -r requirements.txt
 - `src/` - Código principal
 - `tests/` - Testes automatizados
 GPL v2. Veja o arquivo LICENSE.
+
+
+## Formatação de Código
+Este repositório utiliza o Black como formatador padrão.
+Para formatar o código, execute:
+```
+black src/ tests/
+```
+O padrão está definido em pyproject.toml.

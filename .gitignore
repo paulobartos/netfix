@@ -12,6 +12,15 @@ dist/
 # VSCode
 .vscode/
 
-# Test
+# Testes e cobertura
 coverage/
 htmlcov/
+
+# Relatórios
+*.log
+*.out
+*.report
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
